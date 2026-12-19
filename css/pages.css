@@ -1,0 +1,162 @@
+/* =========================================================
+   株式会社Re;come — 下層ページ（CANVAS・事業・会社概要・お問い合わせ・プライバシー）
+   ========================================================= */
+
+/* ページの頭（黄の帯） */
+.page-hero{background:var(--y);padding:clamp(120px,16vw,200px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--jp);font-size:12px;margin-bottom:clamp(28px,4vw,48px)}
+.crumb li+li::before{content:"/";margin-right:6px;opacity:.5}
+.crumb a{text-decoration:none;border-bottom:1px solid currentColor}
+.page-title{font-family:var(--en);font-weight:700;font-size:clamp(56px,12vw,180px);line-height:.92;letter-spacing:-.055em;margin-top:14px}
+.page-title-ja{font-family:var(--jp);font-weight:700;font-size:clamp(18px,1.8vw,24px);margin-top:18px}
+.page-hero .lead{color:var(--ink);font-size:clamp(15px,1.35vw,18px);margin-top:20px}
+.page-hero-img{margin-top:clamp(40px,5vw,64px);border-radius:var(--radius);overflow:hidden;aspect-ratio:21/9;background:var(--ink)}
+.page-hero-img img{width:100%;height:100%;object-fit:cover}
+@media (max-width:767px){.page-hero-img{aspect-ratio:16/10}}
+
+/* 本文のかたまり */
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec + .sec{padding-top:0}
+.sec-alt{background:var(--bg-2)}
+.sec-alt + .sec{padding-top:clamp(80px,10vw,140px)}
+.sec-dark{background:var(--ink);color:#f4f4f0}
+.sec-dark + .sec{padding-top:clamp(80px,10vw,140px)}
+.sec-head{display:grid;grid-template-columns:minmax(160px,280px) 1fr;gap:clamp(16px,4vw,64px);align-items:start;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{font-family:var(--jp);font-weight:700;font-size:clamp(26px,3.2vw,44px);line-height:1.35}
+.sec-head .eyebrow{padding-top:.6em}
+@media (max-width:767px){.sec-head{grid-template-columns:1fr;gap:10px}}
+.prose{font-family:var(--jp);font-size:15.5px;color:var(--ink-2);max-width:40em;display:grid;gap:1.1em}
+.sec-dark .prose{color:#c3c3bc}
+.big-copy{font-family:var(--jp);font-weight:700;font-size:clamp(24px,2.8vw,38px);line-height:1.55;margin-bottom:28px}
+
+/* 2列：左に見出し、右に本文 */
+.split{display:grid;grid-template-columns:minmax(160px,280px) 1fr;gap:clamp(16px,4vw,64px)}
+.split > .eyebrow{align-self:start;padding-top:.9em}
+@media (max-width:767px){.split{grid-template-columns:1fr}.split > .eyebrow{padding-top:0}}
+
+/* できること（番号つきの箱） */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.sec-alt .card{border-color:transparent}
+.card-no{font-family:var(--en);font-weight:700;font-size:13px;display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--y);align-items:center;justify-content:center}
+.card h3{font-family:var(--jp);font-size:19px;line-height:1.5}
+.card p{font-family:var(--jp);font-size:14.5px;color:var(--ink-2);line-height:1.85}
+.sec-dark .card{background:#1c1c19;border-color:#34342f}
+.sec-dark .card p{color:#b0b0a8}
+
+/* ご依頼の流れ */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f}
+.flow li{position:relative;padding:22px 22px 24px 0;border-top:2px solid var(--ink);font-family:var(--jp)}
+.flow li::before{counter-increment:f;content:"0" counter(f);display:block;font-family:var(--en);font-weight:700;font-size:13px;margin-bottom:6px}
+.flow b{display:block;font-size:17px;line-height:1.5;margin-bottom:6px}
+.flow p{font-size:14px;color:var(--ink-2);line-height:1.8}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr;gap:0 20px}}
+@media (max-width:500px){.flow{grid-template-columns:1fr}}
+
+/* 実績 */
+.work-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.work figure{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--bg-2)}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.work:hover img{transform:scale(1.04)}
+.work h3{font-family:var(--jp);font-size:16px;line-height:1.55;margin-top:14px}
+.work p{font-family:var(--jp);font-size:13px;color:var(--ink-2)}
+
+/* 数字 */
+.stats{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,90px)}
+.stat .num{font-family:var(--en);font-weight:700;font-size:clamp(56px,8vw,112px);letter-spacing:-.04em;line-height:1;color:var(--y)}
+.stat .unit{font-family:var(--jp);font-weight:700;font-size:clamp(18px,2vw,26px);margin-left:6px}
+.stat p{font-family:var(--jp);font-size:14px;color:#b0b0a8;margin-top:10px;line-height:1.6}
+
+/* 写真の帯（下層用） */
+.photo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo-row figure{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.photo-row img{width:100%;height:100%;object-fit:cover}
+@media (max-width:767px){.photo-row{grid-template-columns:1fr 1fr}.photo-row figure:last-child{display:none}}
+
+/* 案内の箱（みかげへの案内など） */
+.desk{border:2px solid var(--ink);border-radius:var(--radius);padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:1.4fr auto;gap:clamp(24px,4vw,56px);align-items:end;background:var(--y)}
+.desk h2,.desk h3{font-family:var(--jp);font-size:clamp(22px,2.4vw,32px);line-height:1.5;margin:12px 0 14px}
+.desk p:not(.eyebrow){font-family:var(--jp);font-size:14.5px}
+.desk .btns{flex-direction:column;align-items:stretch}
+.desk .btn{justify-content:center}
+@media (max-width:900px){.desk{grid-template-columns:1fr;align-items:start}}
+
+/* ページの終わりの誘い */
+.page-cta{background:var(--y);padding:clamp(80px,10vw,140px) 0}
+.page-cta h2{font-family:var(--jp);font-weight:700;font-size:clamp(34px,5.4vw,80px);line-height:1.15}
+.page-cta p{font-family:var(--jp);font-size:15.5px;margin:22px 0 32px;max-width:40em}
+
+/* ほかの事業へ */
+.next-biz{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.next-biz a{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--ink);border-radius:16px;padding:20px 22px;text-decoration:none;transition:background .25s,color .25s}
+.next-biz a:hover{background:var(--ink);color:var(--y)}
+.next-biz .en{font-family:var(--en);font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.1}
+.next-biz .ja{font-family:var(--jp);font-size:13px}
+@media (max-width:767px){.next-biz{grid-template-columns:1fr}}
+
+/* 会社概要の表 */
+.profile{border-top:2px solid var(--ink)}
+.profile > div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--jp);font-size:15px}
+.profile dt{font-weight:700}
+.profile dd{color:var(--ink-2)}
+@media (max-width:767px){.profile > div{grid-template-columns:1fr;gap:4px;padding:16px 0}}
+
+/* 名前の由来（会社概要） */
+.origin{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+@media (max-width:767px){.origin{grid-template-columns:1fr}}
+
+/* =========================================================
+   フォーム（お問い合わせ）
+   ========================================================= */
+.form-wrap{display:grid;grid-template-columns:1fr 320px;gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.form-wrap{grid-template-columns:1fr}}
+.form-card{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:clamp(24px,4vw,48px)}
+.form{display:grid;gap:26px}
+.field{border:0;margin:0;padding:0;min-width:0}
+.lb,.field legend{display:flex;align-items:center;gap:8px;font-family:var(--jp);font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.req,.opt{font-family:var(--jp);font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.7}
+.req{background:var(--ink);color:var(--y)}
+.opt{background:var(--bg-2);color:var(--ink-2)}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field textarea{width:100%;font:16px/1.6 var(--jp);color:var(--ink);background:var(--bg-2);border:1.5px solid transparent;border-radius:12px;padding:13px 16px;transition:border-color .2s,background .2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.field textarea{resize:vertical;min-height:180px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label,.agree{cursor:pointer}
+.choices input,.agree input{position:absolute;opacity:0;width:1px;height:1px}
+.choices label > span{display:inline-flex;align-items:center;gap:8px;font-family:var(--jp);font-size:14.5px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;transition:background .2s}
+.choices label > span::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink);background:#fff}
+.choices input:checked + span{background:var(--y)}
+.choices input:checked + span::before{background:var(--ink);box-shadow:inset 0 0 0 2px #fff}
+.choices input:focus-visible + span,.agree input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.agree > span{display:inline-flex;align-items:center;gap:10px;font-family:var(--jp);font-size:14.5px}
+.agree > span::before{content:"";width:20px;height:20px;border-radius:5px;border:1.5px solid var(--ink);background:#fff;flex:none}
+.agree input:checked + span::before{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.err{display:none;font-family:var(--jp);font-size:13px;color:#c8261b;margin-top:8px}
+.field.is-invalid .err{display:block}
+.field.is-invalid input[type=text],.field.is-invalid input[type=email],.field.is-invalid textarea{border-color:#c8261b;background:#fff5f4}
+.field.is-invalid .choices span,.field.is-invalid .agree > span::before{border-color:#c8261b}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-foot{display:grid;gap:12px;justify-items:start}
+.form-foot small{font-family:var(--jp);font-size:12.5px;color:var(--ink-2)}
+.form-alert{display:none;font-family:var(--jp);font-size:14px;color:#c8261b;background:#fff5f4;border-radius:10px;padding:10px 14px}
+.form-alert.is-on{display:block}
+.form-done{text-align:center;padding:20px 0}
+.form-done .ok{width:64px;height:64px;border-radius:50%;background:var(--y);margin:0 auto 20px;position:relative}
+.form-done .ok::after{content:"";position:absolute;left:23px;top:16px;width:14px;height:26px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.form-done h2{font-family:var(--jp);font-size:22px;margin-bottom:12px}
+.form-done p{font-family:var(--jp);font-size:14.5px;color:var(--ink-2);max-width:32em;margin:0 auto 24px}
+.form-done .btns{justify-content:center}
+.form-side{display:grid;gap:14px}
+.side-box{background:var(--bg-2);border-radius:18px;padding:22px 22px 24px;font-family:var(--jp);font-size:14px;color:var(--ink-2)}
+.side-box h2{font-size:15px;color:var(--ink);margin-bottom:8px}
+.side-box ol{list-style:decimal;padding-left:1.2em;display:grid;gap:4px}
+.side-box a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.side-box.is-y{background:var(--y);color:var(--ink)}
+
+/* プライバシーポリシーの本文 */
+.policy{max-width:46em;font-family:var(--jp);font-size:15px;color:var(--ink-2)}
+.policy h2{font-size:18px;color:var(--ink);margin:40px 0 10px;padding-top:18px;border-top:1.5px solid var(--ink)}
+.policy h2:first-of-type{margin-top:28px}
+.policy ul{list-style:disc;padding-left:1.4em;margin:8px 0}
+.policy p + p{margin-top:.8em}
+.policy .profile{margin-top:16px}
