@@ -4,8 +4,8 @@
   // 送り先：Google Apps Script のウェブアプリURL。
   // 空のあいだは「メールの作成画面を開く」方式で受け付ける。URLを入れると、その場で送信する方式に切り替わる
   var ENDPOINT='';
-  // 受付のメールアドレス（未定。決まったら入れる）。ENDPOINT も MAIL も空のあいだは、送らずに「準備中」と出す
-  var MAIL='';
+  // 受付のメールアドレス（Google Workspace の info@ ＝ kuwahara@ の別名）。ENDPOINT も MAIL も空のあいだは、送らずに「準備中」と出す
+  var MAIL='info@re-come.info';
 
   var form=document.querySelector('form[data-form]');
   if(!form)return;
