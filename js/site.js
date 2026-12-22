@@ -94,7 +94,7 @@
   var caps = hero.querySelectorAll('.cap');
   var steps = hero.querySelectorAll('.hero-steps li');
   var hint = hero.querySelector('.hero-hint');
-  var hints = ['Scroll — レンズの中へ', 'Keep going — 映像の中へ', 'Four businesses — 4つの事業へ'];
+  var hints = ['Scroll — レンズの中へ', 'Keep going — 映像の中へ', 'Three businesses — 3つの事業へ'];
 
   var base = null;      // 動かす前の点の位置
   var lastW = 0;
