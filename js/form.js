@@ -28,6 +28,31 @@
     if(pre)pre.checked=true;
   }catch(e){}
 
+  // 書きかけを、このタブを閉じるまで覚えておく（読み込み直しても消えない。送信できたら消す）
+  var KEY='recome-form-'+kind,store=null;
+  try{store=window.sessionStorage;store.getItem(KEY)}catch(e){store=null}
+  function saveDraft(){
+    if(!store)return;
+    var d={};
+    form.querySelectorAll('input[name],textarea[name]').forEach(function(i){
+      if(i.name==='website'||i.name==='agree')return;
+      if(i.type==='checkbox'){if(i.checked)(d[i.name]=d[i.name]||[]).push(i.value)}
+      else if(i.value)d[i.name]=i.value;
+    });
+    try{store.setItem(KEY,JSON.stringify(d))}catch(e){}
+  }
+  function clearDraft(){if(store)try{store.removeItem(KEY)}catch(e){}}
+  try{
+    var draft=store&&JSON.parse(store.getItem(KEY)||'null');
+    if(draft)form.querySelectorAll('input[name],textarea[name]').forEach(function(i){
+      var v=draft[i.name];if(v==null)return;
+      if(i.type==='checkbox'){if(v.indexOf(i.value)!==-1)i.checked=true}
+      else if(typeof v==='string')i.value=v;
+    });
+  }catch(e){}
+  form.addEventListener('input',saveDraft);
+  form.addEventListener('change',saveDraft);
+
   // 1項目ぶんの入力もれを調べる
   function check(f){
     var bad=false,group=f.getAttribute('data-need-one');
@@ -88,6 +113,7 @@
   }
 
   function finish(mode){
+    if(mode==='sent'){clearDraft();form.reset()}
     form.hidden=true;
     done.hidden=false;
     done.querySelectorAll('[data-'+mode+']').forEach(function(el){el.textContent=el.getAttribute('data-'+mode)});
@@ -124,10 +150,14 @@
     }
 
     btn.disabled=true;btn.textContent='送信中…';
-    fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(d)})
+    // 30秒待っても返事がなければ、あきらめて知らせる
+    var ctl=window.AbortController?new AbortController():null;
+    var timer=ctl&&setTimeout(function(){ctl.abort()},30000);
+    fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(d),signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json()})
-      .then(function(j){if(!j||!j.ok)throw new Error('ng');finish('sent')})
+      .then(function(j){clearTimeout(timer);if(!j||!j.ok)throw new Error('ng');btn.disabled=false;btn.textContent=label;finish('sent')})
       .catch(function(){
+        clearTimeout(timer);
         btn.disabled=false;btn.textContent=label;
         showAlert('送信できませんでした。時間をおいてもう一度お試しいただくか、',true);
       });

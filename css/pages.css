@@ -10,7 +10,22 @@
 .page-title{font-family:var(--en);font-weight:700;font-size:clamp(56px,12vw,180px);line-height:.92;letter-spacing:-.055em;margin-top:14px}
 .page-title-ja{font-family:var(--jp);font-weight:700;font-size:clamp(18px,1.8vw,24px);margin-top:18px}
 .page-hero .lead{color:var(--ink);font-size:clamp(15px,1.35vw,18px);margin-top:20px}
-.page-hero-img{margin-top:clamp(40px,5vw,64px);border-radius:var(--radius);overflow:hidden;aspect-ratio:21/9;background:var(--ink)}
+.page-hero-img{position:relative;margin-top:clamp(40px,5vw,64px);border-radius:var(--radius);overflow:hidden;aspect-ratio:21/9;background:var(--ink)}
+/* トップの冒頭と同じく、写真がレンズのように丸く開く */
+.js.motion .page-hero-img img{animation:iris 1.25s .5s cubic-bezier(.7,0,.2,1) both}
+.js.motion.pt-in .page-hero-img img{animation-delay:1s}
+@keyframes iris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+/* ファインダーの枠・REC・タイムコード（スクロールで進む） */
+.vfx{position:absolute;inset:clamp(12px,2vw,24px);background:var(--af);color:#fff;font-family:var(--en);font-size:12px;pointer-events:none}
+.vfx-rec{position:absolute;left:14px;top:10px;display:flex;align-items:center;gap:7px;font-weight:600;letter-spacing:.12em}
+.vfx-rec b{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(2,start) infinite}
+.vfx-tc{position:absolute;right:14px;top:10px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.vfx-rec,.vfx-tc{text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.js.motion .vfx{animation:vfx-in .5s 1.5s both}
+.js.motion.pt-in .vfx{animation-delay:2s}
+@keyframes vfx-in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vfx-rec b{animation:none}}
+@media (max-width:767px){.vfx{font-size:10px}.vfx-rec{left:10px;top:7px}.vfx-tc{right:10px;top:7px}}
 .page-hero-img img{width:100%;height:100%;object-fit:cover}
 @media (max-width:767px){.page-hero-img{aspect-ratio:16/10}}
 
@@ -55,7 +70,10 @@
 
 /* 実績 */
 .work-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.work figure{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--bg-2)}
+.work figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--bg-2)}
+/* 写真に触れると、ピントの枠が合う */
+.work figure::after,.photo-row figure::after,.strip-track figure::after{content:"";position:absolute;inset:14px;background:var(--af);opacity:0;transform:scale(1.07);transition:opacity .25s,transform .45s var(--ease);pointer-events:none}
+.work figure:hover::after,.photo-row figure:hover::after,.strip-track figure:hover::after{opacity:1;transform:none}
 .work img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .work:hover img{transform:scale(1.04)}
 .work h3{font-family:var(--jp);font-size:16px;line-height:1.55;margin-top:14px}
@@ -63,7 +81,7 @@
 
 /* 数字 */
 .stats{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,90px)}
-.stat .num{font-family:var(--en);font-weight:700;font-size:clamp(56px,8vw,112px);letter-spacing:-.04em;line-height:1;color:var(--y)}
+.stat .num{font-variant-numeric:tabular-nums;font-family:var(--en);font-weight:700;font-size:clamp(56px,8vw,112px);letter-spacing:-.04em;line-height:1;color:var(--y)}
 .stat .unit{font-family:var(--jp);font-weight:700;font-size:clamp(18px,2vw,26px);margin-left:6px}
 .stat p{font-family:var(--jp);font-size:14px;color:#b0b0a8;margin-top:10px;line-height:1.6}
 .stats.is-4{display:grid;grid-template-columns:repeat(2,max-content)}
@@ -81,7 +99,7 @@
 
 /* 写真の帯（下層用） */
 .photo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.photo-row figure{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.photo-row figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
 .photo-row img{width:100%;height:100%;object-fit:cover}
 @media (max-width:767px){.photo-row{grid-template-columns:1fr 1fr}.photo-row figure:last-child{display:none}}
 
@@ -124,6 +142,8 @@
 @media (max-width:900px){.form-wrap{grid-template-columns:1fr}}
 .form-card{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:clamp(24px,4vw,48px)}
 .form{display:grid;gap:26px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+@media (max-width:640px){.field-row{grid-template-columns:1fr}}
 .field{border:0;margin:0;padding:0;min-width:0}
 .lb,.field legend{display:flex;align-items:center;gap:8px;font-family:var(--jp);font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
 .req,.opt{font-family:var(--jp);font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.7}
@@ -149,6 +169,7 @@
 .field.is-invalid .choices span,.field.is-invalid .agree > span::before{border-color:#c8261b}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-foot{display:grid;gap:12px;justify-items:start}
+.form-foot .btn[disabled]{opacity:.6;cursor:progress;transform:none}
 .form-foot small{font-family:var(--jp);font-size:12.5px;color:var(--ink-2)}
 .form-alert{display:none;font-family:var(--jp);font-size:14px;color:#c8261b;background:#fff5f4;border-radius:10px;padding:10px 14px}
 .form-alert.is-on{display:block}
@@ -159,9 +180,12 @@
 .form-done p{font-family:var(--jp);font-size:14.5px;color:var(--ink-2);max-width:32em;margin:0 auto 24px}
 .form-done .btns{justify-content:center}
 .form-side{display:grid;gap:14px}
+@media (min-width:901px){.form-side{position:sticky;top:88px}}
 .side-box{background:var(--bg-2);border-radius:18px;padding:22px 22px 24px;font-family:var(--jp);font-size:14px;color:var(--ink-2)}
 .side-box h2{font-size:15px;color:var(--ink);margin-bottom:8px}
-.side-box ol{list-style:decimal;padding-left:1.2em;display:grid;gap:4px}
+.side-box ol{list-style:none;counter-reset:s;display:grid;gap:10px}
+.side-box ol li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.side-box ol li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--y);font:700 12px/24px var(--en);text-align:center}
 .side-box a{color:var(--ink);font-weight:700;text-underline-offset:3px}
 .side-box.is-y{background:var(--y);color:var(--ink)}
 

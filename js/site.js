@@ -70,6 +70,44 @@
     });
   }
 
+  /* ---------- 下層の写真：タイムコードがスクロールで進む ---------- */
+  var tcs = document.querySelectorAll('.vfx-tc');
+  if (tcs.length) {
+    var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var fr = Math.floor((window.pageYOffset || 0) * .45);
+      var t = '00:' + p2(Math.floor(fr / 1440) % 60) + ':' + p2(Math.floor(fr / 24) % 60) + ':' + p2(fr % 24);
+      for (var i = 0; i < tcs.length; i++) tcs[i].textContent = t;
+    };
+    var tcWait = false;
+    window.addEventListener('scroll', function () {
+      if (!tcWait) { tcWait = true; requestAnimationFrame(function () { tcWait = false; tick(); }); }
+    }, { passive: true });
+    tick();
+  }
+
+  /* ---------- 数字：見えたら 0 から数え上がる ---------- */
+  var nums = document.querySelectorAll('.stat .num');
+  if (nums.length && 'IntersectionObserver' in window && !reduce) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        nio.unobserve(en.target);
+        var el = en.target, goal = parseInt(el.textContent.replace(/[^0-9]/g, ''), 10), t0 = null;
+        if (!goal) return;
+        var last = el.textContent;
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 4);
+          el.textContent = k < 1 ? Math.round(goal * e).toLocaleString('en-US') : last;
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: .6 });
+    nums.forEach(function (el) { nio.observe(el); });
+  }
+
   /* ---------- 冒頭：「.」がレンズになって映像の中へ ---------- */
   var hero = document.querySelector('.hero');
   var video = document.querySelector('.hero-video');

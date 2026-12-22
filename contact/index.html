@@ -13,18 +13,19 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="お問い合わせ｜株式会社Re.come">
 <meta property="og:description" content="企業広報サポート・映像制作のご相談はこちらから。">
-<meta property="og:image" content="https://re-come.info/images/ogp.png?v=20261223b">
+<meta property="og:image" content="https://re-come.info/images/ogp.png?v=20261223c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261223b">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261223c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261223b">
-<link rel="stylesheet" href="/css/pages.css?v=20261223b">
+<link rel="stylesheet" href="/css/style.css?v=20261223c">
+<link rel="stylesheet" href="/css/pages.css?v=20261223c">
 <script>(function(d){d.classList.add('js');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){d.classList.add('motion');try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');d.classList.add('pt-in')}}catch(e){}}setTimeout(function(){if(!window.__siteReady)d.classList.remove('js','motion')},4000)})(document.documentElement);</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://re-come.info/"},{"@type":"ListItem","position":2,"name":"お問い合わせ","item":"https://re-come.info/contact/"}]}</script>
 </head>
 <body>
 <div class="pt" aria-hidden="true"><i></i><i></i><i><span class="pt-logo">Re<svg class="dot" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/></svg>come</span></i></div>
@@ -65,6 +66,7 @@
           <div class="choices"><label><input type="checkbox" name="topic" value="企業広報サポート" data-topic="pr"><span>企業広報サポート</span></label><label><input type="checkbox" name="topic" value="映像制作" data-topic="film"><span>映像制作</span></label><label><input type="checkbox" name="topic" value="取材・その他" data-topic="other"><span>取材・その他</span></label></div>
           <p class="err">ご相談の内容を1つ以上お選びください。</p>
         </fieldset>
+        <div class="field-row">
         <div class="field" data-label="会社名・団体名">
           <label class="lb" for="f-org">会社名・団体名<span class="opt">任意</span></label>
           <input type="text" id="f-org" name="org" autocomplete="organization" placeholder="例）株式会社〇〇">
@@ -74,6 +76,8 @@
           <input type="text" id="f-name" name="name" required autocomplete="name" placeholder="例）山田 花子">
           <p class="err">お名前をご入力ください。</p>
         </div>
+        </div>
+        <div class="field-row">
         <div class="field" data-label="メールアドレス">
           <label class="lb" for="f-email">メールアドレス<span class="req">必須</span></label>
           <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="例）info@example.com" inputmode="email">
@@ -83,9 +87,20 @@
           <label class="lb" for="f-tel">電話番号<span class="opt">任意</span></label>
           <input type="tel" id="f-tel" name="tel" autocomplete="tel" placeholder="例）090-1234-5678" inputmode="tel">
         </div>
+        </div>
+        <div class="field-row">
+        <div class="field" data-label="ご予算の目安">
+          <label class="lb" for="f-budget">ご予算の目安<span class="opt">任意</span></label>
+          <input type="text" id="f-budget" name="budget" maxlength="60" placeholder="例）未定、50万円ほど">
+        </div>
+        <div class="field" data-label="ご希望の時期">
+          <label class="lb" for="f-timing">ご希望の時期<span class="opt">任意</span></label>
+          <input type="text" id="f-timing" name="timing" maxlength="60" placeholder="例）3月の式典までに">
+        </div>
+        </div>
         <div class="field" data-label="お問い合わせ内容">
           <label class="lb" for="f-message">お問い合わせ内容<span class="req">必須</span></label>
-          <textarea id="f-message" name="message" rows="7" required placeholder="ご相談の内容、ご希望の時期などをご記入ください。"></textarea>
+          <textarea id="f-message" name="message" rows="7" required maxlength="3000" placeholder="いまお困りのことや、つくりたいものをお聞かせください。まとまっていなくても大丈夫です。"></textarea>
           <p class="err">お問い合わせ内容をご入力ください。</p>
         </div>
         <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -107,7 +122,7 @@
       </div>
       </div>
       <aside class="form-side">
-        <div class="side-box"><h2>送信後の流れ</h2><ol><li>内容を確認します</li><li>担当者よりメールでご連絡します</li><li>お話を伺い、ご提案します</li></ol></div>
+        <div class="side-box"><h2>送信後の流れ</h2><ol class="steps"><li>内容を確認します</li><li>担当者よりメールでご連絡します</li><li>お話を伺い、ご提案します</li></ol></div>
         <div class="side-box is-y"><h2>CANVAS の導入をご検討の方</h2><p>CANVAS の導入・資料請求のご相談は、株式会社みかげが承ります。<br><a href="https://mikage930.com/request/" target="_blank" rel="noopener">みかげの資料請求ページへ ↗</a></p></div>
         <div class="side-box"><h2>メールでのご連絡</h2><p>フォームをご利用いただけない場合は、メールでご連絡ください。<br><a href="mailto:info@re-come.info">info@re-come.info</a></p></div>
       </aside>
@@ -130,11 +145,12 @@
         <li><a href="/privacy/">プライバシーポリシー</a></li>
       </ul>
     </div>
+    <a class="foot-re" href="#"><b>Re.</b><span>もう一度、はじめから</span><i aria-hidden="true">↑</i></a>
     <div class="foot-bottom"><span>© 2026 Re.come Inc.</span><span>Story, Film &amp; People</span></div>
   </div>
 </footer>
 
-<script src="/js/site.js?v=20261223b" defer></script>
-<script src="/js/form.js?v=20261223b" defer></script>
+<script src="/js/site.js?v=20261223c" defer></script>
+<script src="/js/form.js?v=20261223c" defer></script>
 </body>
 </html>
