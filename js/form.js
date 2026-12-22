@@ -1,4 +1,4 @@
-/* 株式会社Re;come フォームの送信（お問い合わせ）
+/* 株式会社Re.come フォームの送信（お問い合わせ）
    みかげ HP の form.js を元にしています。 */
 (function(){
   // 送り先：Google Apps Script のウェブアプリURL。
@@ -84,7 +84,7 @@
       });
       out.push('【'+f.getAttribute('data-label')+'】'+(f.querySelector('textarea')?'\n':'')+(vals.join('、')||'（未記入）'));
     });
-    return out.join('\n')+'\n\n――\n株式会社Re;come ホームページのフォームより';
+    return out.join('\n')+'\n\n――\n株式会社Re.come ホームページのフォームより';
   }
 
   function finish(mode){

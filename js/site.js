@@ -1,4 +1,4 @@
-/* 株式会社Re;come — 共通の動き */
+/* 株式会社Re.come — 共通の動き */
 (function () {
   'use strict';
   window.__siteReady = true;
@@ -70,7 +70,7 @@
     });
   }
 
-  /* ---------- 冒頭：「;」の点がレンズになって映像の中へ ---------- */
+  /* ---------- 冒頭：「.」がレンズになって映像の中へ ---------- */
   var hero = document.querySelector('.hero');
   var video = document.querySelector('.hero-video');
   if (!hero) return;
@@ -84,8 +84,7 @@
   var mark = hero.querySelector('.mark');
   var L = hero.querySelector('.mark-l');
   var R = hero.querySelector('.mark-r');
-  var dot = hero.querySelector('.semi-dot');
-  var comma = hero.querySelector('.semi-comma');
+  var dot = hero.querySelector('.mark-point');
   var label = hero.querySelector('.hero-label');
   var lead = hero.querySelector('.hero-lead');
   var film = hero.querySelector('.hero-film');
@@ -131,7 +130,6 @@
     L.style.transform = 'translateX(' + (-a * 70) + 'vw)';
     R.style.transform = 'translateX(' + (a * 70) + 'vw)';
     L.style.opacity = R.style.opacity = String(1 - seg(p, .1, .34));
-    comma.style.opacity = String(1 - seg(p, .06, .2));
     var f = 1 - seg(p, .02, .14);
     label.style.opacity = lead.style.opacity = String(f);
 

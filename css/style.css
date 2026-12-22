@@ -1,5 +1,5 @@
 /* =========================================================
-   株式会社Re;come — 共通スタイル（全ページ）
+   株式会社Re.come — 共通スタイル（全ページ）
    色：黄（#ffe000）× 墨（#111）× 白。
    ========================================================= */
 :root{
@@ -50,8 +50,9 @@ small.todo{display:inline-block;font-size:11px;line-height:1.5;margin-top:4px}
 .pt i:nth-child(1){background:var(--y)}
 .pt i:nth-child(2){background:var(--ink)}
 .pt i:nth-child(3){background:var(--y);display:grid;place-items:center}
-.pt-logo{font-family:var(--en);font-weight:700;font-size:clamp(64px,14vw,190px);letter-spacing:-.065em;line-height:1;color:var(--ink);opacity:0;display:flex;align-items:center}
-.pt-logo svg{width:.27em;height:1em;fill:currentColor;margin:0 .015em 0 .03em;transform:translateY(.02em)}
+.pt-logo{font-family:var(--en);font-weight:700;font-size:clamp(64px,14vw,190px);letter-spacing:-.065em;line-height:1;color:var(--ink);opacity:0;display:flex;align-items:baseline}
+/* 社名の「.」：文字の下の線にそろう丸 */
+.dot{width:.17em;height:.17em;flex:none;fill:currentColor;margin:0 .055em 0 .075em}
 /* 出るとき */
 html.pt-out .pt{pointer-events:auto}
 html.pt-out .pt i{transform:none;transition:transform .56s cubic-bezier(.76,0,.24,1)}
@@ -72,7 +73,7 @@ html.pt-in .pt-logo{opacity:1}
 .site-header{position:fixed;inset:16px 16px auto 16px;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 .pill{pointer-events:auto;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .pill-logo{display:flex;align-items:center;background:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.22),0 6px 20px rgba(0,0,0,.08);color:#fff;font-family:var(--en);font-weight:700;font-size:15px;letter-spacing:-.01em;padding:9px 16px;text-decoration:none;line-height:1.2}
-.pill-logo .semi{color:var(--y)}
+.pill-logo .logo-point{color:var(--y)}
 .pill-logo .muted{color:#9a9a94;font-weight:400;margin-left:.3em}
 .pill-nav{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:5px}
 .nav-list{display:flex;align-items:center}
@@ -150,12 +151,12 @@ section{position:relative}
 .hero-label .sep{margin:0 4px}
 .mark{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);z-index:3;text-align:center;font-family:var(--en);font-weight:700;font-size:clamp(88px,21vw,330px);line-height:1;letter-spacing:-.065em;white-space:nowrap;will-change:transform}
 .mark > span{display:inline-block;will-change:transform,opacity}
-.mark-semi{width:.27em;height:1em;vertical-align:-.2em;margin:0 .015em 0 .03em}
-.mark-semi svg{width:100%;height:100%;overflow:visible}
-.semi-dot,.semi-comma{fill:var(--ink)}
+.mark-dot{width:.17em;height:.17em;vertical-align:baseline;margin:0 .055em 0 .075em}
+.mark-dot svg{width:100%;height:100%;overflow:visible}
+.mark-point{fill:var(--ink)}
 .hero-lead{position:absolute;left:0;right:0;top:calc(50% + clamp(60px,10vw,150px));text-align:center;z-index:3;font-family:var(--jp);font-weight:700;font-size:clamp(15px,1.6vw,20px);letter-spacing:.18em}
 
-/* 映像：初めは「;」の点の大きさ。JS が clip-path で広げる */
+/* 映像：初めは「.」の大きさ。JS が clip-path で広げる */
 .hero-film{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}
 .hero-video{width:100%;height:100%;object-fit:cover;filter:saturate(.95)}
 .vf{position:absolute;inset:0;opacity:0;color:#fff;font-family:var(--en)}
@@ -292,10 +293,11 @@ html:not(.motion) .hero-steps{display:none}
 .name{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,80px);align-items:center;margin-top:20px}
 .name .eyebrow{grid-column:1/-1}
 .name-mark{width:clamp(110px,14vw,200px);aspect-ratio:1;background:var(--y);border-radius:28px;display:grid;place-items:center}
-.name-mark svg{width:34%;height:auto;fill:var(--ink);overflow:visible}
+.name-mark span{display:flex;align-items:baseline;font-family:var(--en);font-weight:700;font-size:clamp(54px,6.9vw,98px);line-height:1;letter-spacing:-.065em;color:var(--ink)}
+.name-mark .dot{margin-right:0}
 .name-text p{font-family:var(--jp);font-size:15px;color:var(--ink-2);margin-top:18px;max-width:38em}
 .name-text .btn{margin-top:28px}
-@media (max-width:767px){.name{grid-template-columns:1fr}.name-mark{width:96px;border-radius:20px}}
+@media (max-width:767px){.name{grid-template-columns:1fr}.name-mark{width:96px;border-radius:20px}.name-mark span{font-size:47px}}
 
 /* =========================================================
    ⑤ お問い合わせ（黄の帯）・フッター
@@ -308,8 +310,7 @@ html:not(.motion) .hero-steps{display:none}
 
 .site-footer{background:var(--ink);color:#fff;padding:clamp(64px,8vw,100px) 0 36px}
 .foot-top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
-.foot-mark{font-family:var(--en);font-weight:700;font-size:clamp(64px,13vw,190px);letter-spacing:-.065em;line-height:.9;color:var(--y);display:flex;align-items:center}
-.foot-mark svg{width:.27em;height:1em;fill:currentColor;margin:0 .015em 0 .03em}
+.foot-mark{font-family:var(--en);font-weight:700;font-size:clamp(64px,13vw,190px);letter-spacing:-.065em;line-height:.9;color:var(--y);display:flex;align-items:baseline}
 .foot-nav{display:grid;grid-template-columns:repeat(2,auto);gap:6px 36px;font-family:var(--jp);font-size:14px}
 .foot-nav a{text-decoration:none;opacity:.8}
 .foot-nav a:hover{opacity:1;color:var(--y)}
