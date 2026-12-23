@@ -129,9 +129,6 @@
   var vf = hero.querySelector('.vf');
   var tc = hero.querySelector('.vf-tc');
   var caps = hero.querySelectorAll('.cap');
-  var steps = hero.querySelectorAll('.hero-steps li');
-  var hint = hero.querySelector('.hero-hint');
-  var hints = ['Scroll — レンズの中へ', 'Keep going — 映像の中へ', 'Three businesses — 3つの事業へ'];
 
   var base = null;      // 動かす前の点の位置
   var lastW = 0;
@@ -194,11 +191,6 @@
     for (var i = 0; i < caps.length; i++) caps[i].classList.toggle('is-on', i === active);
     var fr = Math.floor(p * 24 * 42);
     tc.textContent = '00:' + pad(Math.floor(fr / 1440) % 60) + ':' + pad(Math.floor(fr / 24) % 60) + ':' + pad(fr % 24);
-
-    // 下の「いまどこ」表示
-    var st = p < .42 ? 0 : p < .88 ? 1 : 2;
-    for (var j = 0; j < steps.length; j++) steps[j].classList.toggle('is-on', j === st);
-    if (hint) hint.textContent = hints[st];
 
     // 見えているときだけ映像を再生
     var want = show > 0 && p < 1;

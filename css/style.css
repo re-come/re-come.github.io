@@ -179,12 +179,6 @@ section{position:relative}
 .cap.is-on{opacity:1;transform:translateY(-50%);transition:opacity .6s .22s,transform .8s .22s}
 .cap-mark{display:block;font-family:var(--en);font-size:.62em;letter-spacing:-.02em;margin-bottom:.3em;color:var(--y)}
 
-.hero-steps{position:absolute;left:var(--pad);bottom:22px;z-index:6;font-family:var(--en);font-size:13px}
-.hero-hint{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:4px 12px;margin-bottom:8px;font-size:12px}
-.hero-steps ol{display:flex;gap:14px;background:var(--ink);border-radius:999px;padding:6px 14px;color:#8d8d86}
-.hero-steps li{position:relative;transition:color .3s}
-.hero-steps li.is-on{color:#fff;font-weight:600}
-.hero-steps li.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--y)}
 
 /* JS が動くときだけ、スクロールで進む形にする */
 .js.motion .hero{height:540vh}
@@ -202,12 +196,10 @@ html:not(.motion) .hero-film{position:relative;opacity:1;aspect-ratio:16/9;width
 html:not(.motion) .vf{opacity:1}
 html:not(.motion) .vf-corner,html:not(.motion) .vf-tc,html:not(.motion) .vf-meta{display:none}
 html:not(.motion) .cap:last-child{opacity:1;transform:translateY(-50%)}
-html:not(.motion) .hero-steps{display:none}
 
 @media (max-width:767px){
   .js.motion .hero{height:460vh}
   .mark{transform:translateY(-62%)}
-  .hero-steps{display:none}   /* スマホでは、左下の合図と目次を出さない（2026-12-23 桑原さんの指示） */
   .vf-corner{width:24px;height:24px}
   .vf-rec,.vf-tc{font-size:12px;left:auto}
   .vf-rec{left:calc(clamp(18px,4vw,48px) + 34px)}
