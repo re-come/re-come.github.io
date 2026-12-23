@@ -207,8 +207,7 @@ html:not(.motion) .hero-steps{display:none}
 @media (max-width:767px){
   .js.motion .hero{height:460vh}
   .mark{transform:translateY(-62%)}
-  .hero-steps ol{gap:10px;font-size:11px;padding:5px 12px}
-  .hero-steps li:first-child{display:none}
+  .hero-steps{display:none}   /* スマホでは、左下の合図と目次を出さない（2026-12-23 桑原さんの指示） */
   .vf-corner{width:24px;height:24px}
   .vf-rec,.vf-tc{font-size:12px;left:auto}
   .vf-rec{left:calc(clamp(18px,4vw,48px) + 34px)}
