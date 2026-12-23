@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://re-come.info/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://re-come.info/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://re-come.info/canvas/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://re-come.info/service/pr/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://re-come.info/service/film/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://re-come.info/about/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://re-come.info/news/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://re-come.info/contact/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://re-come.info/privacy/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

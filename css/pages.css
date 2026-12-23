@@ -196,3 +196,9 @@
 .policy ul{list-style:disc;padding-left:1.4em;margin:8px 0}
 .policy p + p{margin-top:.8em}
 .policy .profile{margin-top:16px}
+
+/* お知らせの一覧（年ごと） */
+.news-year{display:grid;grid-template-columns:minmax(160px,280px) 1fr;gap:clamp(16px,4vw,64px);align-items:start}
+.news-year + .news-year{margin-top:clamp(48px,6vw,80px)}
+.news-y{font-family:var(--en);font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.05em}
+@media (max-width:767px){.news-year{grid-template-columns:1fr}}

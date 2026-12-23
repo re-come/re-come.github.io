@@ -344,6 +344,31 @@ html:not(.motion) .cap:last-child{opacity:1;transform:translateY(-50%)}
 .foot-bottom a{text-decoration:none}
 @media (max-width:767px){.foot-top{grid-template-columns:1fr}}
 
+/* =========================================================
+   ⑤ お知らせ（トップの3件と、一覧ページ /news/ で共通）
+   ========================================================= */
+.news{padding:clamp(72px,9vw,120px) 0;background:var(--bg-2)}
+.news-in{display:grid;grid-template-columns:minmax(160px,280px) 1fr;grid-template-rows:auto 1fr;column-gap:clamp(28px,4vw,64px);align-items:start}
+.news-head{grid-column:1;grid-row:1}
+.news-more{grid-column:1;grid-row:2;justify-self:start;margin-top:28px}
+.news-title{margin-top:14px}
+.news-en{display:block;font-family:var(--en);font-weight:700;font-size:clamp(48px,6vw,84px);line-height:.95;letter-spacing:-.05em}
+.news-ja{display:block;font-family:var(--jp);font-weight:700;font-size:15px;margin-top:12px}
+.news-list{border-top:2px solid var(--ink)}
+.news-in .news-list{grid-column:2;grid-row:1/3}
+.news-list li{display:grid;grid-template-columns:6.4em 6.2em 1fr;gap:18px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(17,17,17,.14);font-family:var(--jp);font-size:15px}
+.news-list time{font-family:var(--en);font-weight:600;font-variant-numeric:tabular-nums}
+.news-tag{justify-self:start;font-size:11px;font-weight:700;line-height:1;border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.news-list p{color:var(--ink-2)}
+.news-list a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+@media (max-width:767px){
+  .news-in{grid-template-columns:1fr;grid-template-rows:none}
+  .news-in .news-list{grid-column:1;grid-row:2;margin-top:28px}
+  .news-more{grid-row:3}
+  .news-list li{grid-template-columns:auto 1fr;gap:6px 12px;padding:18px 0}
+  .news-list p{grid-column:1/-1}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .strip-track{animation:none}
